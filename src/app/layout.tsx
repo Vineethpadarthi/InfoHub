@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'TrioTool',
+  title: 'InfoHub',
   description: 'An InfoHub with Weather, Currency Conversion, and Motivational Quotes.',
 };
 
