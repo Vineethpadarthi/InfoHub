@@ -32,12 +32,15 @@ export default function QuoteGenerator() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  if (!currentQuote) {
+    return <div className="flex-grow flex items-center justify-center"><p>Loading a quote for you...</p></div>;
+  }
+
   const [quoteText, author] = currentQuote.split(" - ");
 
   return (
     <div className="space-y-4 text-center flex flex-col justify-between h-full">
       <div className="flex-grow flex items-center justify-center">
-        {currentQuote ? (
         <Card className="bg-transparent border-0 shadow-none w-full animate-in fade-in-50">
           <CardContent className="p-6">
             <QuoteIcon className="mx-auto h-8 w-8 text-muted-foreground mb-4" />
@@ -51,9 +54,6 @@ export default function QuoteGenerator() {
             )}
           </CardContent>
         </Card>
-        ) : (
-          <p>Loading a quote for you...</p>
-        )}
       </div>
       <div className="pb-8">
         <Button onClick={getNewQuote}>
