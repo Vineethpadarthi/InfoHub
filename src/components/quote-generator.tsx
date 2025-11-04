@@ -24,8 +24,11 @@ export default function QuoteGenerator() {
   };
   
   useEffect(() => {
-    // Set initial quote on client-side to avoid hydration mismatch
-    getNewQuote();
+    // Set initial quote on client-side to avoid hydration mismatch from Math.random()
+    if (quotes.length > 0) {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      setCurrentQuote(quotes[randomIndex]);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
